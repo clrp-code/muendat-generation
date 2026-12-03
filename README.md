@@ -11,14 +11,8 @@ If you are already using egs_brachy this should already be properly configured.
 (1) Since we want to use radiative corrections to the Compton cross section, we need to ensure that 
 our `g` application is compiled with radiative corrections enabled. See PIRS701 page 46. 
 Where you place `$(EGS_SOURCEDIR)rad_compton1.mortran` in g.make is important, so follow the instructions closely (i.e. make the necessary changes to HEN_HOUSE/specs/egspp1.spec and egs_home/g/g.make).
-You will also need to manually modify \$HEN_HOUSE/src/egsnrc.mortran if you're using a modern fortran compiler
-(Modern compilers don't like the `a$` part of the mortran code, so you should replace all instances of that pattern 
-with `a` using e.g. the shell command `sed -i.bak 's/a\$$/a/g' egsnrc.mortran`). 
 
-(2) Ensure you are using a large number of gridpoints for cross section interpolation. In the `g` directory you will find a file called
-g.mortran. There, go to ~line 232 that says `REPLACE {$MXGE} WITH {2000}`. It should instead read `REPLACE {$MXGE} WITH {10000}`. This helps prevent interpolating across a photoelectric K-edge.
-
-(3) Finally, to compile the `g` application, go to \$EGS_HOME/g and type `make`.
+(2) Finally, to compile the `g` application, go to \$EGS_HOME/g and type `make`.
 
 **`muendat-generation` configuration**:
 
@@ -27,7 +21,7 @@ path \$EGS_HOME/g/muendat-generation/README.md). In order to run the main python
 (muendat_generation.py) you will need to setup a virtual environment and download the required 3rd-party packages.
 To do so, use the following terminal commands while in the \$EGS_HOME/g/muendat-generation directory
 
-> python -m venv .venv
+> python3 -m venv .venv
 
 > source .venv/bin/activate
 

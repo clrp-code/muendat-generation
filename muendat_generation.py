@@ -61,9 +61,11 @@ def check_radiative_config(line: str) -> None:
 	print(f"\nERROR: You have not properly compiled g to account for radiative corrections\n")
 	print(f"    Please add the line\n")
 	print(f"        $(EGS_SOURCEDIR)rad_compton1.mortran \\\n")
-	print("     To egs_home/g/g.make and HEN_HOUSE/specs/egspp1.spec directly above")
-	print("     all lines that read\n")
-	print("         $(EGS_SOURCEDIR)get_inputs.mortran \\")
+	print("     to egs_home/g/g.make and HEN_HOUSE/specs/egspp1.spec")
+	print("     directly above all lines that read\n")
+	print("         $(EGS_SOURCEDIR)get_inputs.mortran \\\n")
+	print("Terminating...\n")
+
 	raise SystemExit
 
 def create_egsinp_for_material_named(material_name: str) -> None:

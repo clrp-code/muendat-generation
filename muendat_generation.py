@@ -53,6 +53,19 @@ def check_mxge_in_g_mortan():
 				raise SystemExit
 			break
 
+def check_radiative_config(line: str) -> None:
+
+	if "without having included rad_compton1.mortran" not in line:
+		return
+
+	print(f"\nERROR: You have not properly compiled g to account for radiative corrections\n")
+	print(f"    Please add the line\n")
+	print(f"        $(EGS_SOURCEDIR)rad_compton1.mortran \\\n")
+	print("     To egs_home/g/g.make and HEN_HOUSE/specs/egspp1.spec directly above")
+	print("     all lines that read\n")
+	print("         $(EGS_SOURCEDIR)get_inputs.mortran \\")
+	raise SystemExit
+
 def create_egsinp_for_material_named(material_name: str) -> None:
 	"""
 	Creates an input file for mu_en data for `material_name` with the `g` application
@@ -164,6 +177,7 @@ def calculate_muen_for_material_named(material_name: str) -> tuple[list[float], 
 	muens: list[float] = []
 	with open(sys_info.g / f"{material_name}.log", 'r') as f:
 		for line in f:
+			check_radiative_config(line)
 			if line[:35] == "===> Incident kinetic energy (MeV):":
 				energies.append(float(line.split()[5]))
 			if line[:40] == "<mu_en/rho> = <E*mu_tr/rho>*(1-<g>)/Eave":

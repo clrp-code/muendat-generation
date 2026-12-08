@@ -93,6 +93,7 @@ INITIAL RANDOM NO. SEEDS= 97, 33
 Number of HISTORIES= 1000000000  # 1e9
 precision= 0.001                 # target precision is 0.1%
 calculation type= 1
+classify sub-threshold relaxations= no
 verbose = no
 
 :Start Source Input:
